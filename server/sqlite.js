@@ -7,8 +7,7 @@ database.exec(`
     id INTEGER PRIMARY KEY,
     name TEXT NOT NULL,
     role TEXT NOT NULL,
-    bio TEXT
-  )
+    bio TEXT)
 `);
 const columns = database.prepare("PRAGMA table_info(profile)").all();
 console.log(columns);
@@ -19,6 +18,28 @@ if (!hasBioColumn) {
     ADD COLUMN bio TEXT
   `);
 }
+database.exec(`CREATE TABLE IF NOT EXISTS SKILLS(
+      id INTEGER PRIMARY KEY,
+      name TEXT NOT NULL UNIQUE
+    )`);
+const saveSkill = database.prepare(`
+    INSERT OR IGNORE INTO skills (name)
+    VALUES (?)
+  `);
+const skills = [
+  "HTML",
+  "CSS",
+  "JavaScript",
+  "TypeScript",
+  "React",
+  "Node.js",
+  "Express",
+  "SQLite",
+  "Git",
+];
+skills.forEach((skill) => {
+  saveSkill.run(skill);
+});
 const saveProfile = database.prepare(`
     INSERT OR REPLACE INTO profile (id, name, role, bio)
   VALUES (?, ?, ?, ?)

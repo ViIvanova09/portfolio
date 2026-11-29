@@ -14,6 +14,14 @@ app.get("/profile", (request, response) => {
   const profile = getProfile.get(1);
   response.json(profile);
 });
+app.get("/skills", (request, response) => {
+  const getSkills = database.prepare(`
+  SELECT * FROM skills
+  ORDER BY id ASC
+`);
+  const skills = getSkills.all();
+  response.json(skills);
+});
 const PORT = 3000;
 
 app.listen(PORT, () => {
