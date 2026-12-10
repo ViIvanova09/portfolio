@@ -1,5 +1,6 @@
 import express from "express";
 import { DatabaseSync } from "node:sqlite";
+import { getProjects } from "./project-data.js";
 
 const database = new DatabaseSync("server/portfolio.db");
 const app = express();
@@ -21,6 +22,10 @@ app.get("/skills", (request, response) => {
 `);
   const skills = getSkills.all();
   response.json(skills);
+});
+app.get("/projects", (request, response) => {
+  const projects = getProjects(database);
+  response.json(projects);
 });
 const PORT = 3000;
 
