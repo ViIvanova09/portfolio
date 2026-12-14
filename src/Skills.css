@@ -1,9 +1,9 @@
-.skills{
+.skills {
   max-width: 640px;
   margin: 0 auto;
   padding: 32px 24px 48px;
 }
-.skills__list{
+.skills__list {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
